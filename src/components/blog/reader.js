@@ -4,7 +4,7 @@ import { t } from "../../core/i18n.js";
 import { markdownToHtml } from "../../core/markdown.js";
 import { readingTime } from "./post.js";
 
-const PREFIX = "#yazi/";
+const PREFIX = "#post/";
 const posts = new Map(); // slug -> { post, trigger }
 let opener = null;
 let listening = false;

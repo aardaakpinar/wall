@@ -1,0 +1,8 @@
+theme: { preset: blueprint, primary: "#ffc46b" }
+profile:
+    name: Margin Notes
+    description: Notes from the edges of what I read. Written rarely, kept short.
+main:
+    - { type: hero, cols: full, show: { socials: false, avatar: false } }
+    - type: blog
+      items: [{ url: posts/formatting }, { url: posts/slowly }, { url: posts/untitled }]

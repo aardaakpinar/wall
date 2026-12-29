@@ -11,10 +11,10 @@ Wall runs straight in the browser. There is nothing to install and nothing to bu
 
 ## 1. Create index.html
 
-Add a single script tag to an empty page:
+Add a single script tag to an empty page. `@latest` automatically loads the newest GitHub release:
 
 ```html
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
@@ -22,10 +22,12 @@ Add a single script tag to an empty page:
 		<title>Portfolio - Your Name</title>
 	</head>
 	<body>
-		<script type="module" src="https://cdn.jsdelivr.net/gh/aardaakpinar/wall@v1.1.0/src/main.js"></script>
+		<script type="module" src="https://cdn.jsdelivr.net/gh/aardaakpinar/wall@latest/src/main.js"></script>
 	</body>
 </html>
 ```
+
+To pin a specific version instead, replace `@latest` with a release tag such as `@v1.1.2`.
 
 ## 2. Create config.yaml
 
@@ -53,5 +55,7 @@ Upload both files to GitHub Pages, Netlify, Vercel, or any static host. To try i
 ## Good to know
 
 - Images and avatars with a relative path are loaded from your own site.
-- Replace `@main` with a release tag to keep your site on a fixed version.
-- Open the [component test page](components.html) to see every card type.
+- `@latest` follows GitHub releases; use an exact tag such as `@v1.1.2` to pin Wall.
+- `theme` can be a preset (`vivid` or `blueprint`) or an object like `{ preset: blueprint, primary: "#ffc46b" }`.
+- You can point to another config file with `data-wall-config="other.yaml"` on the script tag.
+- See the [examples](https://github.com/aardaakpinar/wall/tree/main/examples) for ready-made configs, including themes and plugins.

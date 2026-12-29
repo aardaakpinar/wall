@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap");
+
+:root {
+	--font-display: "IBM Plex Sans Condensed", sans-serif;
+	--font-body: "IBM Plex Sans", sans-serif;
+	--background: #0c2530;
+	--card: #10303d;
+	--foreground: #e6f4f7;
+	--card-foreground: #e6f4f7;
+	--primary: #6fd3e8;
+	--primary-foreground: #06222b;
+	--muted-foreground: #9bbfc9;
+	--muted: #0c2530;
+	--border: #2c5a69;
+	--radius: 0px;
+	--gap: 1px;
+	color-scheme: dark;
+}
+body {
+	background-image: linear-gradient(#ffffff0a 1px, transparent 1px), linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
+	background-size: 32px 32px;
+}
+/* Outlines, not a filled grid, so an unfinished row leaves no coloured hole. */
+.card {
+	border: 0;
+	background-image: none;
+}
+.card:not(:focus-visible) {
+	outline: 1px solid var(--border);
+}
+.hero-card {
+	--hero: #10303d;
+}
+.hero-wall {
+	display: none;
+}
+.hero-card h1,
+.card-title,
+.section-title h2 {
+	text-transform: none;
+}
+.social-link:hover {
+	color: #06222b;
+}
+.gallery {
+	grid-template-columns: repeat(3, 1fr);
+}
+.hero-card .description,
+.project-description {
+	text-align: left;
+}
+.hero-card h1 {
+	font-size: clamp(3rem, 7vw, 5.5rem);
+	line-height: 1;
+}
+.stats dd {
+	font-size: 3.5rem;
+}

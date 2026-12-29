@@ -1,0 +1,6 @@
+theme: vivid
+plugins: [./my-card.js]
+main:
+    - { type: quote, cols: full, text: "Make it work, then make it lovely.", by: A plugin card }
+    - { type: quote, text: Small files are easy to read., by: Same plugin }
+    - { type: quote, text: No fork needed., by: Same plugin }

@@ -1,0 +1,94 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap");
+
+:root {
+	--font-display: "Bricolage Grotesque", sans-serif;
+	--font-body: "Bricolage Grotesque", sans-serif;
+	--background: #fff;
+	--card: #f1effb;
+	--foreground: #1b1240;
+	--card-foreground: #1b1240;
+	--primary: #3a2bd6;
+	--primary-foreground: #fff;
+	--muted-foreground: #453c6b;
+	--muted: #fff;
+	--border: transparent;
+	--radius: 28px;
+	--gap: 12px;
+	color-scheme: light;
+}
+.card {
+	background-image: none;
+}
+.hero-card {
+	--hero: var(--primary);
+}
+.hero-wall {
+	display: none;
+}
+.hero-card h1,
+.card-title,
+.section-title h2 {
+	text-transform: none;
+}
+.hero-card h1 {
+	letter-spacing: -0.03em;
+}
+.tag {
+	background: #fff;
+}
+.slot[data-type="stats"] .card {
+	background: #ffd23f;
+}
+.slot[data-type="stats"] :is(dt, dd) {
+	color: #1b1240;
+}
+.slot[data-type="gallery"] .card {
+	background: #ff8fb1;
+}
+.slot:is([data-type="projects"], [data-type="github"]) .card:nth-child(4n + 1) {
+	background: #bdf0d2;
+}
+.slot:is([data-type="projects"], [data-type="github"]) .card:nth-child(4n + 2) {
+	background: #ffc9a8;
+}
+.slot:is([data-type="projects"], [data-type="github"]) .card:nth-child(4n + 3) {
+	background: #bfe0ff;
+}
+.slot:is([data-type="projects"], [data-type="github"]) .card:nth-child(4n) {
+	background: #e3ccff;
+}
+.slot[data-type="contact"] .card {
+	--primary: #ffd23f;
+	--primary-foreground: #1b1240;
+	--muted: #2c2160;
+	--muted-foreground: #cfc8f5;
+	--border: #4a3d8a;
+	background: #1b1240;
+	color: #fff;
+}
+.project-card:hover {
+	transform: rotate(-1.5deg);
+	box-shadow: none;
+}
+.gallery {
+	grid-template-columns: repeat(3, 1fr);
+}
+.hero-card .description,
+.project-description {
+	text-align: left;
+}
+.hero-card h1 {
+	font-size: clamp(3.5rem, 8vw, 6.5rem);
+}
+.hero-card .description {
+	font-size: 1.25rem;
+}
+.card-title {
+	font-size: 2rem;
+}
+.stats dd {
+	font-size: 4rem;
+}
+.gallery button {
+	border-radius: 999px;
+}

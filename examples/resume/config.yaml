@@ -1,0 +1,14 @@
+theme: { preset: vivid, primary: "#0f5e55" }
+lang: tr
+profile: { name: Ahmet Mahi, description: DevOps Engineer. }
+main:
+    - { type: hero, rows: 2, show: { avatar: false } }
+    - { type: stats, items: [{ value: 24, label: Proje }, { value: 7, label: yıl }, { value: 3, label: paket }] }
+    - { type: stats, items: [{ value: 5, label: konferanslar }, { value: 2, label: ödüller }] }
+    - type: timeline
+      title: Experience
+      items:
+          - { date: "2026", title: Sistem Mühendisi, text: Bulut tabanlı sistemlerin yönetimini üstlendi. }
+          - { date: "2023", title: Ürün Ekibi, text: Web arayüzünün yönetimini üstlendi. }
+          - { date: "2019", title: Ajans, text: Staj. }
+    - { type: contact, title: Ulaşın, email: avahmet@example.com, address: İstanbul, action: "https://formspree.io/f/your-form-id" }

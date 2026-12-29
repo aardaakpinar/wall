@@ -1,4 +1,5 @@
 import "./components/index.js";
+import { presetUrl } from "./core/preset.js";
 import { loadPlugins } from "./core/plugins.js";
 import { setLanguage, t } from "./core/i18n.js";
 import { loadConfig } from "./core/config.js";
@@ -55,6 +56,9 @@ async function init() {
 			return null;
 		}),
 	))).filter(Boolean);
+
+	// Added after the components' CSS so the preset wins over it; the page's own CSS still wins over both.
+	await loadStyles(presetUrl(config.theme));
 
 	// Stagger index first, then one insertion, so the browser lays the grid out once.
 	const fragment = document.createDocumentFragment();

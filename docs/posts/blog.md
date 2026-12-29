@@ -34,6 +34,18 @@ These fields are used throughout the interface:
 
 If a post doesn't include frontmatter, that's perfectly fine. Wall simply treats the entire file as Markdown content and falls back to sensible default values for any missing metadata.
 
+## Language and post links
+
+Set `lang: tr` to show the built-in interface texts in Turkish (`en` is the default). You can override individual labels:
+
+```yaml
+lang: tr
+labels:
+    links: Uğrayın
+```
+
+Every blog post has its own address, such as `https://your.site/#post/get-started`.
+
 ## From Blog Card to Reading Experience
 
 The blog component does more than display a list of posts—it also provides a smooth reading experience.
@@ -73,6 +85,10 @@ This provides solid protection against common XSS and link injection attacks whi
 ## Assets Load From Your Site
 
 Relative paths in `config.yaml`, such as the avatar or an image card, are resolved against the page that uses Wall. Put your pictures next to your own `index.html` and refer to them by name. External URLs (`http://`, `https://`, or protocol-relative) are left untouched.
+
+## Errors are visible
+
+If `config.yaml` cannot be read or parsed, Wall shows the error on the page and points to the line that caused it, so a typo is easy to find.
 
 ## Final Thoughts
 
