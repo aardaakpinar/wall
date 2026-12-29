@@ -32,3 +32,7 @@ jobs:
           flags=""
           [[ "$GITHUB_REF_NAME" == *-* ]] && flags="--prerelease"
           gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes $flags
+
+      - name: Purge jsDelivr @latest cache
+        if: ${{ !contains(github.ref_name, '-') }}
+        run: curl -fsS "https://purge.jsdelivr.net/gh/aardaakpinar/wall@latest/src/"
