@@ -10,5 +10,15 @@ export async function loadConfig() {
 		throw new Error(`Could not load ${file} (${res.status})`);
 	}
 
-	return parseYaml(await res.text());
+	const source = await res.text();
+
+	try {
+		return parseYaml(source);
+	} catch (err) {
+		// Show the offending line next to its number.
+		const line = Number(err.message.match(/line (\d+)/)?.[1]);
+		const text = line ? source.split(/\r?\n/)[line - 1] : "";
+
+		throw new Error(text ? `${file}: ${err.message}\n${line} | ${text}` : `${file}: ${err.message}`);
+	}
 }

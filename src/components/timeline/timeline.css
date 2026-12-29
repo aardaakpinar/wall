@@ -1,0 +1,6 @@
+.timeline { list-style: none; border-left: 2px solid var(--border); margin: 12px 0 0 5px; }
+.timeline li { position: relative; padding: 0 0 18px 20px; }
+.timeline li::before { content: ""; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; background: var(--primary); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline strong { display: block; }
+.timeline p, .timeline-date { font-size: 14px; color: var(--muted-foreground); }

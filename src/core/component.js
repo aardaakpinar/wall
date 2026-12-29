@@ -44,7 +44,8 @@ export function loadStyles(href) {
 				link.rel = "stylesheet";
 				link.href = href;
 				link.onload = link.onerror = () => resolve();
-				document.head.appendChild(link);
+				link.setAttribute("data-wall", "");
+				document.head.insertBefore(link, document.head.querySelector('style, link[rel="stylesheet"]:not([data-wall])'));
 			}),
 		);
 	}

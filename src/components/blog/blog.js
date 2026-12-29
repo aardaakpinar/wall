@@ -2,7 +2,7 @@ import { defineComponent } from "../../core/component.js";
 import { cardClass } from "../../core/card.js";
 import { escapeHtml } from "../../core/html.js";
 import { loadPost, readingTime } from "./post.js";
-import { openPost } from "./reader.js";
+import { openPost, registerPost, syncWithAddress } from "./reader.js";
 
 export default defineComponent({
 	type: "blog",
@@ -43,6 +43,11 @@ export default defineComponent({
 	},
 
 	mount(root, card, ctx, posts) {
+		const cards = root.querySelectorAll(".blog-post-card");
+
+		posts.forEach((post, i) => registerPost(post, cards[i]));
+		syncWithAddress();
+
 		const open = (el) => {
 			const post = posts[Number(el.dataset.postIndex)];
 

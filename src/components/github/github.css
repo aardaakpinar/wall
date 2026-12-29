@@ -1,0 +1,5 @@
+/* Repository cards look like project cards. */
+@import url("../projects/projects.css");
+
+.project-card .project-name { overflow-wrap: anywhere; }
+.repo-meta { display: flex; gap: 14px; font-size: 13px; color: var(--muted-foreground); }

@@ -1,4 +1,6 @@
 // Loading and describing one Markdown post.
+import { t } from "../../core/i18n.js";
+
 function parseFrontmatter(raw) {
 	const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
 
@@ -12,7 +14,7 @@ function parseFrontmatter(raw) {
 		const [key, ...rest] = line.split(":");
 
 		if (key.trim()) {
-			metadata[key.trim()] = rest.join(":").trim();
+			metadata[key.trim()] = rest.join(":").trim().replace(/^(["'])(.*)\1$/, "$2");
 		}
 	});
 
@@ -32,7 +34,7 @@ export async function loadPost(url) {
 		return {
 			url,
 			content,
-			title: metadata.title || "Untitled Post",
+			title: metadata.title || t("untitled"),
 			description: metadata.description || "",
 			date: metadata.date || "",
 			tags: metadata.tags ? metadata.tags.split(",").map((t) => t.trim()) : [],
@@ -45,5 +47,5 @@ export async function loadPost(url) {
 }
 
 export function readingTime(content) {
-	return `${Math.max(1, Math.round(content.trim().split(/\s+/).length / 200))} min read`;
+	return t("minRead", { n: Math.max(1, Math.round(content.trim().split(/\s+/).length / 200)) });
 }

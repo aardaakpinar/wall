@@ -9,7 +9,9 @@ function addLink(attrs, flag) {
 
 	Object.assign(link, attrs);
 	link.setAttribute(flag, "");
-	document.head.appendChild(link);
+	link.setAttribute("data-wall", "");
+	// Before the page's own CSS, so the page can override Wall without extra specificity.
+	document.head.insertBefore(link, document.head.querySelector('style, link[rel="stylesheet"]:not([data-wall])'));
 }
 
 // Fonts load in parallel with the stylesheet instead of behind an @import chain.

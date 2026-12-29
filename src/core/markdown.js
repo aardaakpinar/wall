@@ -33,6 +33,11 @@ function inline(text) {
 	return s.replace(/\u0000(\d+)\u0000/g, (_, n) => stash[n]);
 }
 
+const TABLE_RULE = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+const isTable = (lines, i) => lines[i].includes("|") && (lines[i + 1] ?? "").includes("|") && TABLE_RULE.test(lines[i + 1]);
+const cells = (row) => row.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+const tableRow = (row, tag) => `<tr>${cells(row).map((c) => `<${tag}>${inline(c)}</${tag}>`).join("")}</tr>`;
+
 export function markdownToHtml(markdown) {
 	const lines = String(markdown).replace(/\r\n?/g, "\n").split("\n");
 	const out = [];
@@ -57,6 +62,15 @@ export function markdownToHtml(markdown) {
 		} else if ((m = line.match(/^(#{1,6})\s+(.*?)(?:\s+#+)?\s*$/))) {
 			out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`);
 			i++;
+		} else if (isTable(lines, i)) {
+			const head = tableRow(line, "th");
+			const body = [];
+
+			for (i += 2; i < lines.length && lines[i].includes("|"); i++) {
+				body.push(tableRow(lines[i], "td"));
+			}
+
+			out.push(`<table><thead>${head}</thead><tbody>${body.join("")}</tbody></table>`);
 		} else if (RULE.test(line)) {
 			out.push("<hr>");
 			i++;
@@ -95,7 +109,7 @@ export function markdownToHtml(markdown) {
 		} else {
 			const para = [lines[i++]];
 
-			while (i < lines.length && lines[i].trim() && !/^(\s*(`{3,}|~{3,})|#{1,6}\s|>)/.test(lines[i]) && !LIST_ITEM.test(lines[i]) && !RULE.test(lines[i])) {
+			while (i < lines.length && lines[i].trim() && !/^(\s*(`{3,}|~{3,})|#{1,6}\s|>)/.test(lines[i]) && !LIST_ITEM.test(lines[i]) && !RULE.test(lines[i]) && !isTable(lines, i)) {
 				para.push(lines[i++]);
 			}
 

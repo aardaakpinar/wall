@@ -1,0 +1,4 @@
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 20px; }
+.stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.stats dd { font: 800 2.75rem/1.1 var(--font-display); color: var(--primary); overflow-wrap: anywhere; }
+.stats dt { font-size: 14px; color: var(--muted-foreground); }

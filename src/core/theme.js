@@ -12,6 +12,8 @@ export function applyTheme(theme) {
     mutedForeground: "--muted-foreground",
     border: "--border",
     radius: "--radius",
+    fontDisplay: "--font-display",
+    fontBody: "--font-body",
   };
 
   const applyTokens = (tokens = {}) => {

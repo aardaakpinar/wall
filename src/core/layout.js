@@ -1,3 +1,6 @@
+import { escapeHtml } from "./html.js";
+import { t } from "./i18n.js";
+
 export function createLayout() {
   const container = document.createElement("div");
   container.className = "container";
@@ -24,10 +27,11 @@ export function createFooter(config) {
 
   footer.innerHTML = `
     <p>
-      Built with
+      ${escapeHtml(t("builtBefore"))}
       <a href="https://github.com/aardaakpinar/wall" target="_blank" rel="noopener">
         <span class="brick-mark" aria-hidden="true"></span>Wall
       </a>
+      ${escapeHtml(t("builtAfter"))}
     </p>
   `;
 

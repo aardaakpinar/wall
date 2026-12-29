@@ -1,11 +1,60 @@
 // The reading panel that opens beside the grid.
 import { escapeAttribute, escapeHtml, sanitizeHtml } from "../../core/html.js";
+import { t } from "../../core/i18n.js";
 import { markdownToHtml } from "../../core/markdown.js";
 import { readingTime } from "./post.js";
 
+const PREFIX = "#yazi/";
+const posts = new Map(); // slug -> { post, trigger }
 let opener = null;
+let listening = false;
+
+// Each post gets a short address; the full path is used if two share a file name.
+export function registerPost(post, trigger) {
+	const short = post.url.split("/").pop();
+	const slug = posts.has(short) && posts.get(short).post.url !== post.url ? post.url : short;
+
+	post.slug = slug;
+	posts.set(slug, { post, trigger });
+
+	if (!listening) {
+		window.addEventListener("popstate", syncWithAddress);
+		listening = true;
+	}
+}
+
+// Opens or closes the panel to match the address bar (first load, back, forward).
+export function syncWithAddress() {
+	let slug = "";
+
+	try {
+		if (location.hash.startsWith(PREFIX)) slug = decodeURIComponent(location.hash.slice(PREFIX.length));
+	} catch {
+		// A malformed address opens nothing.
+	}
+
+	const entry = posts.get(slug);
+
+	if (entry) showPanel(entry.post, entry.trigger);
+	else removePanel();
+}
+
+export function openPost(post, trigger) {
+	history.pushState({ wallPost: true }, "", PREFIX + encodeURIComponent(post.slug));
+	showPanel(post, trigger);
+}
 
 export function closePost() {
+	const pushed = history.state?.wallPost;
+
+	removePanel();
+
+	// Opened by a click: go back. Opened from a shared link: just clear the address.
+	if (pushed) history.back();
+	else history.replaceState(null, "", location.pathname + location.search);
+}
+
+function removePanel() {
 	const panel = document.getElementById("blog-modal");
 
 	if (!panel) {
@@ -41,8 +90,8 @@ function onKey(e) {
 	}
 }
 
-export function openPost(post, trigger) {
-	closePost();
+function showPanel(post, trigger) {
+	removePanel();
 	opener = trigger ?? document.activeElement;
 
 	const body = sanitizeHtml(markdownToHtml(post.content));
@@ -58,7 +107,7 @@ export function openPost(post, trigger) {
 						${post.date ? `<span>${escapeHtml(post.date)}</span>` : ""}
 						<span>${readingTime(post.content)}</span>
 					</span>
-					<button class="blog-modal-close" aria-label="Close post">&times;</button>
+					<button class="blog-modal-close" aria-label="${escapeAttribute(t("closePost"))}">&times;</button>
 				</header>
 				<div class="blog-modal-body justify">
 					${hasHeading ? "" : `<h1>${escapeHtml(post.title)}</h1>`}

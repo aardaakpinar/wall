@@ -1,4 +1,6 @@
 import "./components/index.js";
+import { loadPlugins } from "./core/plugins.js";
+import { setLanguage, t } from "./core/i18n.js";
 import { loadConfig } from "./core/config.js";
 import { applyTheme } from "./core/theme.js";
 import { getComponent, loadStyles } from "./core/component.js";
@@ -38,14 +40,21 @@ async function init() {
 
 	if (config.theme) applyTheme(config.theme);
 	if (config.lang) document.documentElement.lang = config.lang;
+	setLanguage(config.lang || document.documentElement.lang, config.labels);
 
-	if (!config.main) {
-		console.error("config.yaml needs a `main` list.");
-		return;
+	if (!Array.isArray(config.main)) {
+		throw new Error("config.yaml needs a `main` list.");
 	}
 
+	await loadPlugins(config.plugins);
+
 	const { container, grid } = createLayout();
-	const built = (await Promise.all(config.main.map((card) => buildSlot(card, ctx)))).filter(Boolean);
+	const built = (await Promise.all(config.main.map((card) =>
+		buildSlot(card, ctx).catch((err) => {
+			console.error(`Skipped broken "${card?.type}" card:`, err);
+			return null;
+		}),
+	))).filter(Boolean);
 
 	// Stagger index first, then one insertion, so the browser lays the grid out once.
 	const fragment = document.createDocumentFragment();
@@ -53,11 +62,36 @@ async function init() {
 	built.flatMap(({ slot }) => [...slot.children]).forEach((el, i) => el.style.setProperty("--i", i));
 	built.forEach(({ slot }) => fragment.appendChild(slot));
 	grid.appendChild(fragment);
-	built.forEach(({ mount }) => mount());
+	built.forEach(({ mount }) => {
+		try {
+			mount();
+		} catch (err) {
+			console.error(err);
+		}
+	});
 
 	const footer = createFooter(config);
 
 	if (footer) container.appendChild(footer);
 }
 
-init().catch((err) => console.error("Wall failed to initialize:", err));
+function showError(err) {
+	const box = document.createElement("div");
+	const title = document.createElement("strong");
+	const detail = document.createElement("pre");
+
+	box.className = "wall-error";
+	box.setAttribute("role", "alert");
+	title.textContent = t("errorTitle");
+	detail.textContent = err?.message ?? String(err);
+	box.append(title, detail);
+	document.body.appendChild(box);
+}
+
+// Until the config is read, guess the language from the page or the browser.
+setLanguage(document.documentElement.lang || navigator.language);
+
+init().catch((err) => {
+	console.error("Wall failed to initialize:", err);
+	showError(err);
+});

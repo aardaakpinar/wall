@@ -18,6 +18,8 @@ export function escapeCssUrl(value) {
 	return String(value ?? "").replace(/['"\\\n\r\f]/g, "\\$&");
 }
 
+const isScriptUrl = (value) => /^(?:javascript|data|vbscript):/i.test(String(value).replace(/[\u0000-\u0020]/g, ""));
+
 export function safeUrl(value, fallback = "#") {
 	const url = String(value ?? "").trim();
 
@@ -25,7 +27,7 @@ export function safeUrl(value, fallback = "#") {
 		return fallback;
 	}
 
-	if (/^(?:javascript|data):/i.test(url)) {
+	if (isScriptUrl(url)) {
 		return fallback;
 	}
 
@@ -50,7 +52,7 @@ export function sanitizeHtml(html) {
 				continue;
 			}
 
-			if ((name === "href" || name === "src") && /^(?:javascript|data):/i.test(value)) {
+			if ((name === "href" || name === "src") && isScriptUrl(value)) {
 				node.removeAttribute(attr.name);
 			}
 		}

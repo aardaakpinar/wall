@@ -45,3 +45,6 @@
 	border-radius: 2px;
 	background: var(--primary);
 }
+
+.wall-error { max-width: 640px; margin: 48px auto; padding: 20px; border: 2px solid var(--primary); border-radius: var(--radius); background: var(--card); color: var(--card-foreground); }
+.wall-error pre { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
